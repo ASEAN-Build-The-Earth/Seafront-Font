@@ -1,0 +1,20 @@
+name: Cache Aseprite (Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      aseprite-sha:
+        description: 'Aseprite commit SHA to build as the cache'
+        required: true
+        default: '331e898ef405d919539c03fd1675691cfa16c3a3'
+        type: string
+
+jobs:
+  aseprite:
+    name: Cache Aseprite
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/cache-aseprite
+        with:
+          aseprite-sha: ${{ inputs.aseprite-sha }}
