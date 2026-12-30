@@ -263,19 +263,17 @@ class VerificationReport:
                 continue
 
             types: Iterable[ChangeTypes] = project["source"]["sync"].keys()
-            parent: str = f"projects/{project}"
-            bitmaps: FileChanges[str] = project["bitmap"]
 
             # Edit source names to be relative for simplicity
             def make_relative(change: ChangeTypes) -> list[Path]:
                 return sorted({
-                    Path(path).relative_to(parent)
+                    Path(path).relative_to(f"projects/{block_name}")
                     for path in project["source"]["sync"][change]
-                }, reverse=True) # Reverse so its ordered afet .pop()
+                }, reverse=True) # Reverse so it's ordered after .pop()
 
             sources = { change: make_relative(change) for change in types }
             src_lens = { change: len(sources[change]) for change in types }
-            pbm_lens = { change: len(bitmaps[change]) for change in types }
+            pbm_lens = { change: len(project["bitmap"][change]) for change in types }
             pbm_size: int = sum(pbm_lens.values())
             src_size: int = sum(src_lens.values())
 
