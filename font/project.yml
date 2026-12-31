@@ -3,5 +3,6 @@
 blocks:
   - Basic Latin
   - Latin-1 Supplement
+  - Latin Extended-A
   - Combining Diacritical Marks
 #  - Box Drawing
